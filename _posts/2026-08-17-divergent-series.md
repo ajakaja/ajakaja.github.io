@@ -6,55 +6,69 @@ aside: true
 footnotes: true
 ---
 
-I tend to think that results which appear to be surprising or paradoxical (or even just overly complex) are in fact bad results, and are better thought of as indicators of places that our foundations have gone wrong. To me Banach-Tarski is an indictment of measure theory, not a surprising fact about the universe, the long list of pathological counterexamples in topology is an argument for a finistic theory which excludes them, and surprising implications of the axiom of choice are evidence that we should discard set theory as a mathematical foundation rather than interesting discoveries. That sort of thing. I can't really argue convincingly for these claims (yet) but I believe them.
+I tend to believe that mathematical results which seem surprising or paradoxical are better interpreted as just being bad results---and they are really indicators of places that our foundations have gone wrong. For instance I think Banach-Tarski is an indictment of measure theory, not a surprising fact about the universe; the long list of pathological counterexamples in topology is an argument for switching to a finistic foundation which routes around all of them; and the surprising implications of the axiom of choice are evidence that we should discard set theory as a mathematical foundation. That sort of thing. (Unsurprisingly, the list of disagreeable results is almost entirely statements involving infinity.) I don't think I can convincingly argue for these claims yet, but I do believe them.
 
-In particular I have a vendetta against all the online math explainers who have given too much credence to nonsensical manipulations of infinite quantities---in particular, to those which lead to identities like the infamous $$1 + 2 + 3 + 4 + \ldots \? -\frac{1}{12}$$. I wrote about that sum in one of my [first]({% post_url 2018-11-01-summations %}) articles, which was inspired by a [Numberphile video](https://www.youtube.com/watch?v=w-I6XTVZXww) that had a very disappointing discourse around it at the time. People were far too willing to say that the sum equaling $$-1/12$$ was "in some sense" true, or even literally true, basically because they were unable to bring themselves to say that their mathematical understanding had a hole in it---even though any layperson could clearly see that it did. If there is one thing that academics should not do it is gaslight the public. If your mathematical framework disagrees with reality then it's a bad framework and you should stop using it.
+A particularly salient example of the problem is found in the summation of divergent series. I have long held a vendetta against all those online math explainers who gave credence to nonsensical manipulations like the infamous $$1 + 2 + 3 + 4 + \ldots \? -\frac{1}{12}$$ sum, which I wrote about in one of my [first]({% post_url 2018-11-01-summations %}) articles. That post was inspired by a [Numberphile video](https://www.youtube.com/watch?v=w-I6XTVZXww) which had a very disappointing discourse around it at the time: people were far too willing claim that the sum equaling $$-1/12$$ was true in some sense, or even literally true, instead of what seems like to me like the obviously correct conclusion: that math has an unresolved hole in it, which any layperson can clearly see but which people trapped inside the 'framework' of modern mathematics somehow miss. Considerations of questions like this have led me personally to a version of [finitism](https://en.wikipedia.org/wiki/Finitism) (although not a version I have seen anyone else exactly ascribed to). But that is for another time.
 
-I have since found a much more simple and pleasing exposition on these sorts of sums than I had before, which I think dispels all possible objections. I thought I would write it out as a standalone article in case anyone else wants to see this laid to rest (or, I guess, thinks there's something I'm still missing). Nothing in here is particularly deep, and that's kind of the point. It is just a simple explanation for a simple thing.
+-------
+
+Anyway this post is something of a followup to that earlier one. In the intervening decade I have come to know a much more simple and pleasing exposition for those divergent sums than I knew at the time, one which I think dispels all possible objections. I thought I would write it out as a standalone article in case anyone else wants to see this laid to rest (or, I guess, thinks there's something I'm still missing). Nothing in here is particularly deep, and that's kind of the point. It is just a simple explanation for a simple thing. Unfortunately it is somewhat dry to explain all in detail... I imagine that it will be interesting if you specifically care about this particular puzzle, and not if you don't, and that's fine.
 
 <!--more-->
 
-(The first parts of this article were previously part of an [earlier post]({% post_url 2026-02-05-series %}) about Taylor series. This section was much more likely to be interesting to anyone else than the rest so I decided to split it out, and added some more material in the process.)
+(Parts of this article were previously part of an [earlier post]({% post_url 2026-02-05-series %}) about Taylor series. This section was much more likely to be interesting to anyone else than the rest so I decided to split it out, and have added some more material in the process.)
 
 ----
 
-# 1. Geometric Series
+# 1. The Example of $$1/(1-x)$$
 
-First we will discuss the best Taylor series, which is that of
+First we will discuss the objectively-coolest Taylor series, that of
 
 $$f(x) = \frac{1}{1-x}$$
 
-Around $$x=0$$ it is
+which is
 
 $$S(x) = 1 + x + x^2 + x^3 + \ldots $$
 
-This converges for $$\| x \| < 1$$. For example,
-
-$$\frac{1}{1-\frac{1}{2}} = 1 + \frac{1}{2} + \frac{1}{4} + \ldots = 2$$
-
-This equality holds if the $$1+1/2+1/4+\ldots$$ is regarded as a limit, which is standard. It's equivalent to how $$1.99\overline{9} = 2$$, and in fact it's the same phenomenon exactly, since the statement $$1+\frac{1}{2}+\frac{1}{4} + \ldots = 2$$ becomes $$1.11\overline{1} = 10$$ when written in binary.
-
-We can also write down a Taylor series for $$f(x)$$ around $$x=\infty$$: it's the same series except you write everything in terms of $$1/x$$ first. I'll write this as $$S_{\infty}(x)$$ to distinguish it from $$S(x)$$:
+This converges to the true value of $$f(x)$$ for $$\| x \| < 1$$. For example,
 
 $$
 \begin{aligned}
-\frac{1}{1-x} &= (-\frac{1}{x}) \frac{1}{1 - \frac{1}{x}} \\
-&= -\frac{1}{x} [1 + \frac{1}{x} + \frac{1}{x^2} + \ldots] \\
+f(\frac{1}{2}) &= \frac{1}{1-\frac{1}{2}} = 2 \\ 
+S(\frac{1}{2}) &=  1 + \frac{1}{2} + \frac{1}{4} + \ldots = 2
+\end{aligned}
+$$
+
+
+The equality holds specifically if the $$1+1/2+1/4+\ldots$$ is regarded as a limit, which is standard: it's equivalent to how $$1.99\overline{9} = 2$$. In fact it's the same phenomenon exactly, since the statement $$1+\frac{1}{2}+\frac{1}{4} + \ldots = 2$$ becomes $$1.11\overline{1} = 10$$ when written in binary. However, keep in mind for later that "regarded as a limit" is not the only way to interpret equality; it's just the one we're steeped in and therefore used to.
+
+We can also write down a Taylor series for $$f(x)$$ around points other than $$x=0$$. A useful one is the series around $$x=\infty$$, which is the same thing as a series in the variable $$1/x$$ around $$1/x=0$$. I'll write this as $$S_{\infty}(x)$$ to distinguish it from the other one:
+
+$$
+\begin{aligned}
+f(x) &= \frac{1}{1-x} \\
+&= (-\frac{1}{x}) \frac{1}{1 - \frac{1}{x}} \\
+&= -\frac{1}{x} [1 + \frac{1}{x} + \frac{1}{x^2} + \ldots] \\[0.5em]
 S_{\infty}(x)&= -\frac{1}{x} - \frac{1}{x^2} - \frac{1}{x^3} - \ldots
 \end{aligned}
 $$
 
-This converges for $$\| x \| > 1$$. For example,
+This converges for $$\| x \| > 1$$, for example
 
-$$\frac{1}{1-2} = -\frac{1}{2} \frac{1}{1 - \frac{1}{2}} = -\frac{1}{2}[1 + \frac{1}{2} + \frac{1}{4} + \ldots] = -1$$
+$$
+\begin{aligned}
+f(2) &= \frac{1}{1-2} = -\frac{1}{2} \frac{1}{1 - \frac{1}{2}} = -1 \\
+S_{\infty}(2) &= -\frac{1}{2}[1 + \frac{1}{2} + \frac{1}{4} + \ldots] = -1
+\end{aligned}
+$$
 
-There are also series around any $$k \neq 1$$, but we don't need those.
+There are also series around any $$x = k \neq 1$$, but we won't need tohs.e
 
-Outside of the radii of convergence of these series they give infinite results which are not equal to $$\frac{1}{1-x}$$ at the same point. For instance $$S(x)$$ converges for $$\| S \| \leq 1$$, and outside of that it diverges to infinity:
+Outside the radii of convergence each of these series gives an infinite result which is not equal to $$f(x)$$. For instance $$S(x)$$ converges for $$\| S \| \leq 1$$, and outside of that it diverges to infinity:
 
 $$S(2) = 1 + 2 + 4 + 8 + \ldots$$
 
-However, it is interesting to contemplate the fact that this series does seem to encode the value of $$f(2) = 1/(1-2) = -1$$ somehow. It's a divergent series whose sum, if evaluated by any of the various [divergent series summation techniques](https://en.wikipedia.org/wiki/Divergent_series#Abel_summation), somehow equals $$-1$$ anyway. A standard "proof" of this fact is
+The paradox arises because, although this value is infinite, there appears to be a sense in which it does seem to encode the value of $$f(2) = 1/(1-2) = -1$$ _somehow_: when this divergent sum is evaluated by any of the various [divergent series summation techniques](https://en.wikipedia.org/wiki/Divergent_series#Abel_summation), it gives the right answer! For the example the naivest way to evaluate a divergent sum is to algebraically manipulate it to be finite again:
 
 
 $$
@@ -66,68 +80,66 @@ S(2) &= -1
 \end{aligned}
 $$
 
-One might interpret this to mean that, although the result of $$S(2)$$ is not a number, it still contains the data $$-1$$ somehow---maybe in a form like $$-1 + O(\infty)$$? This is an explanation I have seen online a few times. People will often link [Tao's article](https://terrytao.wordpress.com/2010/04/10/the-euler-maclaurin-formula-bernoulli-numbers-the-zeta-function-and-real-variable-analytic-continuation/) on the subject, which shows how you can "smooth out" these sums to remove the jumps at each discrete integer. Doing this typically reveals a constant term which has the finite value that the summation techniques get.
+We are left with the puzzle of explaining how this is even possible.
 
-However, I've since come to think that all of that is making things too complicated. There is a very simple way of thinking about this that is completely satisfactory for intuition, which I will describe next. Depending on your background it might seem a bit elementary, so I feel almost weird making a big deal about it, but I think it's important for staying sane. We are simply going to refuse to consider "infinite" sums and only allow ourselves to regard them as the limits of explicit partial sums.
+One might interpret this to mean that, although the result of $$S(2)$$ is not a number, it still contains the data $$-1$$ somehow---maybe in a form like $$-1 + O(\infty)$$? I have seen this type of explanation a lot. People freqeuntly link [Tao's article](https://terrytao.wordpress.com/2010/04/10/the-euler-maclaurin-formula-bernoulli-numbers-the-zeta-function-and-real-variable-analytic-continuation/) on the subject, which shows how you can "smooth out" these sums to remove the jumps at each discrete integer. Doing this typically reveals a constant term which has the finite value that the summation techniques get. The implication is that the sum $$S(2) = 1+2+4+8+\ldots$$ contains more data in than just its 'value' $$\infty$$; in particular it encodes its growth rate, which has a finite part equal to $$-1$$.
+
+I'm sure that is true, but I've come to think that it's making things too complicated. Also, it doesn't really explain what is going on. Do divergent sums have values, or not? If they're not numbers, then what are they, and what algebra do they obey? If this value $$(-1)$$ is in there, what *else* is in there? 
+
+So now I will describe a very simple way of thinking about this that is completely satisfactory for intuition. Depending on your background it might seem a bit elementary, so I feel almost weird making a big deal about it, but I think it's important for staying sane. We are simply going to refuse to consider "infinite" sums at all and only allow ourselves to regard them finitistically, up to some unspecified position $$N$$, and it turns out this explains everything.
 
 --------
 
-# 2. Exact Geometric Sums
+# 2. Exact Divergent Sums
 
-Recall that it is _not_ the case that $$S(x) = 1 + x + x^2 + \ldots$$ is generally equal to $$f(x) = \frac{1}{1-x}$$, the multiplicative inverse of $$(1-x)$$. This is clear if you write it as an arbitrary partial sum, $$S(x) = 1 + x + x^2 + \ldots + x^N$$. Then, were it the inverse, we would have $$(1-x) S(x) = 1$$, but we don't. Instead we have
+Recall that for any finite $$N$$, the partial sum 
 
-$$(1-x) S(x) = (1-x)(1 + x + x^2 + \ldots + x^N) = 1 - x^{N+1}$$
+$$S_N(x)= 1 + x + x^2 + \ldots + x^N$$
 
-Evidently the real value $$S(x)$$ is
+is _not_ a multiplicative inverse of $$1/(1-x)$$. If it were we would have $$(1-x) S_N(x) = 1$$, but we don't. Instead we have
 
-$$S(x) = \frac{1-x^{N+1}}{1-x} = \frac{1}{1-x} - \frac{x^{N+1}}{1-x} $$
+$$(1-x) S_N(x) = (1-x)(1 + x + x^2 + \ldots + x^N) = 1 - x^{N+1}$$
 
-Likewise $$S_{\infty}(S)$$ is not the inverse of $$(1-x$$, because $$(1-x) S_{\infty}(x) = 1 - x^{-N}$$. It is really
+Evidently the real value of $$S_N(x)$$ is
 
-$$S_{\infty}(x) = \frac{1}{1-x} - \frac{x^{-N}}{1-x}  = \frac{1-x^{-N}}{1-x}$$
+$$S_N(x) = \frac{1-x^{N+1}}{1-x} = \frac{1}{1-x} - \frac{x^{N+1}}{1-x} $$
 
-Normally we think of the value of $$N$$ as implicitly going to infinity. It is clear why this leads to each approximation having its corresponding radius of convergence: $$S(x) = \frac{1}{1-x}$$ is true only if $$\lim_{N \ra \infty} x^{N} = 0$$, and $$S_{\infty}(x) = \frac{1}{1-x}$$ only if $$\lim_{N \ra \infty} x^{-N} = 0$$. This is why $$S(1/2) = 2$$ is correct, because $$(1/2)^N$$ becomes indistinguishable from $$0$$ for large enough $$N$$. And the reason that $$S(2) = -1$$ diverges is that
+Normally we think of the value of $$N$$ as implicitly going to infinity, and then it's clear why this converges only for $$\| x \|<1$$, because that's the case where the error $$x^{N}$$ goes to $$0$$. This is why $$S(1/2) = 2$$ is correct, because $$(1/2)^N$$ becomes indistinguishable from $$0$$ for large enough $$N$$. And the reason that $$S_N(2) = -1$$ diverges is that
 
-$$S(2) = \frac{1}{1-2} - \frac{2^{N+1}}{1-2} = - 1 + 2^{N+1}$$
+$$S_N(2) = \frac{1}{1-2} - \frac{2^{N+1}}{1-2} = 2^{N+1} - 1$$
 
 is not the value of $$\frac{1}{1-2}$$, even though it is indeed the value of $$(1+2+4+\ldots + 2^N)$$.
 
-When we find that $$S(2) \? -1$$ under divergent summation techniques it's because the algebraic manipulations used are somehow erasing the $$x^{N+1}$$ term even though it should contribute to the result. Specifically, in the version I showed above, it happens at the step where we subtracted the series from itself. It should have read:
+When we find that $$S_N(2) \? -1$$ under divergent summation techniques it's because the algebraic manipulations used are somehow erasing the $$x^{N+1}$$ term even though it should contribute to the result. Specifically it happens at the step where we subtracted the series from itself. It should have read:
 
 $$
 \begin{aligned}
-(1-x)S(x) &= (1 + x + \ldots + x^N) \\
+(1-x)S_N(x) &= (1 + x + \ldots + x^N) \\
 &\; \;\;\; - (x + x^2 + \ldots + x^{N+1}) \\
 1 &\stackrel{??}{\neq} 1 - x^{N+1} \\
 \end{aligned}
 $$
 
-Writing this as $$1$$ requires arbitrarily dropping the $$O(x^N)$$ term even though it is not necessarily small---but since it was hiding behind the ellipses we thought we had gotten away it. In fact the computation that "gave" $$S(2)=-1$$ should have read 
+Writing this as $$1$$ requires arbitrarily dropping the $$O(x^N)$$ term even though it is not necessarily small---but since it was hiding behind the ellipses we "got away with it". In fact the computation that gave $$S(2)=-1$$ should have read 
 
 $$
 \begin{aligned}
-(1-2) S(2) &= S (2) - 2S(2)  \\
--S(2) &= -1 + 2^{N+1} - 2(-1 + 2^{N+1}) \\
+(1-2) S_N(2) &= S_N (2) - 2S_N(2)  \\
+-S_N(2) &= -1 + 2^{N+1} - 2(-1 + 2^{N+1}) \\
 &= 1 - 2^{N+1} \\ 
-S(2) &= 2^{N+1} - 1
+S_N(2) &= 2^{N+1} - 1
 \end{aligned}
 $$
 
-which is correct for all $$N$$.
+which is correct for all $$N$$. When we wrote that $$S(2) = -1$$, it's not that the $$2^{N+1}$$ term actually cancelled---it's just that we dropped it. Which was aided by the fact that writing it as $$1+x+x^2+x^3+\ldots$$ notation made it easy to do so. So regardless of what confusions you might have about $$S(x)$$, there is no mystery with $$S_N(x)$$, and one way of looking at the problem is just that we found some algebraic manipulations which allow one to pretend that the $$2^{N+1}$$ terms cancel out when they really don't.
 
-When you write $$S(2) = -1$$, it's not that the $$2^{N+1}$$ term cancelled --- it's just that you assumed it was zero and dropped it, aided by the fact that writing it as $$1+x+x^2+x^3+\ldots$$ notation made it easy to do so. The mistake results from being too used to thinking of the $$x^N \ra 0$$ approximation as being exact when it is not. But there is always an "ambient" $$N$$ variable which parameterizes how inexact it is.
+My takeaway is that we ought to insist that our infinite sums are really partial sums: $$S(x)$$ doesn't need to have a value at $$N \ra \infty$$, just at some finite $$N$$ that suits our purposes. It's fine if we want to omit it from our notation but we don't get to also complain when that leads to confusing algebra, because the $$N$$-dependent term was really supposed to be there the whole time.
 
-The same argument gives $$f(-2) = 1 - 2 + 4 - 8 + \ldots$$ as
+-----
 
-$$S(-2) = 1 - 2 + 4 - 8 + \ldots = \frac{1}{1-(-2)} + \frac{(-2)^{N+1}}{1-(-2)} = \frac{1}{3} + \frac{1}{3} (-2)^{N+1}$$
+Just in case it still seems like you might generally be able to figure out what the constant terms of a series are without seeing their $$N$$-dependencies, here is a more complicated example which can _only_ be resolved by including the $$x^{N+1}$$ terms.
 
-which is why divergent sum techniques that drop the $$N$$ dependency give it the value $$\frac{1}{3}$$.
-
---------
-
-Apparently it _is_ the case that $$S(2) = 1 +2 +4 + \ldots$$ contains a $$-1$$ term, since it equals $$2^{N+1} - 1$$. And evidently the computation that we're doing is somehow erasing the $$N$$-dependent part and extract the $$-1$$ on its own. I suppose one might interpret the list of divergent series summation techniques as a list of tricks for doing this. This doesn't make them correct---they'd be better explained as that, rather than as some mysterious way of assigning a true value to the sums. But just in case it seems like you might generally be able to figure out what the constant terms of a series are without seeing their $$N$$-dependencies, here is a more complicated example which can _only_ be resolved by including the $$x^{N+1}$$ terms.
-
-Consider the function $$g(x) = \frac{1+x}{1+x+x^2}$$ which should have $$g(1) = 2/3$$. The summation $$g(1)$$ appears to give an unsummable divergent series
+Consider the function $$g(x) = \frac{1+x}{1+x+x^2}$$ which has $$g(1) = 2/3$$. The summation for $$g(1)$$ appears to give an unsummable divergent series that looks exactly like $$S(-1)$$:
 
 $$
 \begin{aligned}
@@ -139,9 +151,9 @@ g(1) &= 1 - 1 + 1 - 1 - 1 + 1 + \ldots
 \end{aligned}
 $$
 
-The manipulation $$\frac{1+x}{1+x+x^2} = \frac{1-x^2}{1-x^3}$$ is valid, and you can tell that it really does have the value $$g(1) = 2/3$$ in the limit $$x \ra 1$$ by l'Hôpital's rule. But there's no way to get $$\frac{2}{3}$$ from the series $$1-1+1-1\ldots$$.
+The manipulation $$\frac{1+x}{1+x+x^2} = \frac{1-x^2}{1-x^3}$$ is true if you regard the value at $$x=1$$ as a limit, whereuon it has the value $$g(1) = 2/3$$ by l'Hôpital's rule. But there's no way to get $$\frac{2}{3}$$ from the series $$1-1+1-1\ldots$$ alone---clearly, because it is the same series as $$S(-1)$$, which we have to suppose equals $$f(-1) = 1/2$$ if we are buying the divergent sum techniques. So how are we to argue that $$g(1) = 2/3$$? The 'data' for that, if it is found in the series at all, must be encoded in the powers of $$x$$---the $$(+x^0 -x^2 +x^3 -x^5 +x^6 \ldots)$$ pattern. But there's no way to say that it is found in $$1-1+1-1\ldots$$ as well. What to do?
 
-Things make more sense if we include the $$O(x^N)$$ term:
+The mystery gets resolved if we also look at the $$O(x^N)$$ term:
 
 $$
 \begin{aligned}
@@ -153,11 +165,24 @@ $$
 
 This time the remainder term which is otherwise dropped is doing _all_ the work: every other pair of terms cancel, and then the remainder gives the full value $$2/3$$. So in this case erasing the $$N$$-dependence would leave something unusable. (You can also get a version of $$1-1+1-1+\ldots$$ which equals any rational $$m/n$$ you want by computing $$(1-x^m)/(1-x^n)$$ instead.)
 
+
+-----
+
+So that is how I think one can stay sane thinking about divergent sums. They were never divergent at all. Their algebraic properties follow entirely from treating them as partial sums to an arbitrary $$N$$ and just making sure to be careful about tracking it.
+
+This is an trick that turns out to work in a lot of settings, by the way: any time an infinite limit does something odd, just stop regarding it as infinite and do everything with a finite range instead, but keep the range as a free variable in the expression. Usually you will figure out what is going on pretty quickly.
+
+One might object that this approach is really just a way of skirting around the issue. Wasn't the actual mystery about the _limit_ as $$N \ra \infty$$? After all that is the thing that has $$S(1/2) = 2$$ and seems to also allo for $$S(1) = -1$$. The mystery of divergent sums is in how they seem to work _after_ taking limits, despite the limits being invalid---I hear you say.
+
+I don't buy it. I really think the limits don't actually matter. What makes $$1+1/2 +1/4+\ldots = 2$$ is that it is _indistinguishable_ from $$2$$ in a practical sense, not that they are literally equal. This is what is meant by the epsilon-delta definition of a limit anyway: for any accuracy (epsilon) you want, I can show a value that is close enough to $$1/2$$ (by delta) to get that close to $$2$$ (by epsilon). It was never needed that they be literally equal. It's that they are equal enough that you can't tell.
+
+This is the 'finitist' perspective which I like to adopt anytime math does something weird, because it cuts through through all the mystery: you can't complain about limits at infinity doing mysterious things if you refuse to take any limits at all. Although math traditionally assumes limits and infinitism everywhere, physical applications necessarily do not care about the difference. In a physical theory, any epsilon-delta limit you're using doesn't actually have to hold for all choices of $$\e$$, but rather only for _the choices of $$\e$$ you actually have_---which are finite values, characterizing the 'resolution' with which you can measure the number. Therefore one does not need to really consider limits, except insofar as they summarize the approximation process succinctly. If they start giving funny answers, the right thing to do is to make your $$N$$-dependencies explicit again---hopefully you did not forget where they are---and keep going. Which is not the usual way that limits are conceptualized, at least in pure mathematics, but I think it's how they should be viewed.
+
 ------
 
-# 3. Working up to -1/12
+# 3. Some other sums
 
-$$S(x) = 1+x+x^2 +\ldots$$ is, admittedly, the easiest divergent series for figuring out what's going on. Therefore, to demonstrate that this way of thinking works more generally, and also mostly just to have a record of these calculations, I will go through each of the other interesting divergent sums I know and show how this 'finitistic' perspective gives the right answer. (Well, most of them. Unfortunately the sums involving primes are beyond me.)
+$$S(x) = 1+x+x^2 +\ldots$$ is, admittedly, the easiest divergent series to understand. Therefore, to demonstrate that this way of thinking works more generally, and also mostly just to have a record of these calculations, I will go through each of the other interesting divergent sums I know and show how this 'finitistic' perspective gives the right answer. (Well, most of them. Unfortunately the sums involving primes are beyond me because I have never managed to absorb the content of number theory.)
 
 -----
 
@@ -448,16 +473,9 @@ Okay, that's enough for now. Perhaps later I will come back and add some more wo
 
 What I have done with each series here demonstrate something that I have found to be a helpful technique for resolving a class of mathematical paradoxes, in particular anything that involves infinities and limits. The general approach: whenever there is a limit $$\lim_{N \ra a}$$ taken in the course of demonstrating some paradoxical outcome, instead of thinking of the value of $$N$$ canceling out, think of it as just going unstated in the rest of the problem. Basically think of it as still being there but you're just electing not to write it anymore. If later on you produce a result which seems paradoxical, go back and restore the $$N$$s throughout the computation and see if they resolve the surprise. Usually they do.
 
-Although any mathematician will tell you that the above partial sums are correct (assuming I made no algebra errors, I mean), they may object that I have just skirted around the real issue, which is of taking the _limit_ as $$N \ra \infty$$. After all that is what $$S(1/2) = 2$$. Indeed, what makes divergent sums mysterious is how they seem to work _after_ taking limits, despite the limits being invalid.
-
-I don't buy this objection. I think the limits don't really matter: what makes $$1+1/2 +1/4+\ldots = 2$$ is that it is _indistinguishable_ from $$2$$ in a practical sense, not that they are literally equal. This is what is meant by the epsilon-delta definition of a limit anyway: for any accuracy (epsilon) you want, I can show a value that is close enough to $$1/2$$ (by delta) to get that close to $$2$$ (by epsilon). 
-
-Analysis is developed by insisting that this hold for all $$\e$$, but physics (and all practical applications) doesn't care; you just need it to be true for _the $$\e$$ you actually have_, which will necessarily be finite. Therefore one does not need to really consider limits, except insofar as they summarize this approximation process succinctly. If they do not, you pull your $$N$$-dependencies back out---hopefully you did not forget where they are---and keep going. True, this is not what is normally meant by the use of limits in math, but my stance is that it _should_ be.
 
 I consider this to be a [finitist](https://en.wikipedia.org/wiki/Finitism) approach, and the arguments in this paper to me demonstrate the merit of this type of finitism. I keep finding that very many of the things which are otherwise vexing in higher mathematics simply disappear if you insist on finitism: you can't get surprising results from limits if you refuse to take limits at all! Finitism (or at least, my flavor of it, which I have not seen written down anywhere yet) is so often helpful for ensuring nothing bizarre happens that I have come to think that it will continue to work for anything else I study.
 
-There is a downside, however. So much of mainstream mathematical theory is almost unusable from a finitistic perspective that actually studying anything becomes a slog. Topology and analysis, in particular, are essentially built on the assumption that numbers can be viewed with "infinite resolution", and many of their theorems do not readily carry over into the setting where you don't use this assumption anymore. As a result I have to carefully translate their material into finistic terms myself in order to actually do anything to my satisfaction, and this makes absorbing new subjects very slow.
-
-On the other hand finitism can maybe save you time when studying physics. It seems to me that physics is inherently finitistic: you can never have truly infinite quantities except for self-induced coordinate singularities (which can be repaired). Therefore, sticking with finitistic math means that you will never have to worry about mathematical paradoxes sneaking into your physical models which you would then have to deal with. Probably this is beneficial.
+The downside to finitism and the rejection of limits is that much of the content of mainstream mathematics becomes basically unusable---not because it's wrong or anything, but because it's just about the wrong stuff. In particular topology and analysis are built entirely on the assumption that numbers can be compared with basically "infinite resolution", and therefore many of their theorems do not really survive when you reject this assumption. As a result learning these subjects is a slog. On the other hand finitism can maybe save you time when studying physics, because physics is inherently finitistic: you can never have truly infinite quantities (except for self-induced coordinate singularities, which can be handled). Therefore, sticking with finitistic math means that you will never have to worry about mathematical paradoxes sneaking into your physical models which you would then have to deal with. Probably this is beneficial.
 
 The main reason I have written this article is in order to have these calculations set down somewhere so I can not worry about them again. But I also wanted to demonstrate some of the merits of my finitist philosophy. Sticking with finite results whenever possible lets us say only things which are unobjectionably true. We see that for these (comparatively gentle) divergent sums, all of the special 'techniques'---like analytic continuation, rules about when you can interchange or respace terms, smoothing with mollifiers, whatever else---are not necessary; careful math gives the same answers with less theory and with no question as to the interpretation of the result. I can't confidently say that this will work in general since I've tackled only the easiest examples here, but I do think it is a worthy approach, and far more philosophically sound than the other things I see people trying.
