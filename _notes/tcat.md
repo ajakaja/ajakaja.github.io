@@ -1,5 +1,5 @@
 ---
-layout: blog
+layout: article
 title: "TCAT notes - Appendix A"
 footnotes: true
 math: true
