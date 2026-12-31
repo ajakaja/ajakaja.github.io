@@ -6,7 +6,7 @@ aside: true
 footnotes: true
 ---
 
-I tend to believe that mathematical results which seem surprising or paradoxical are better interpreted as just being bad results---and they are really indicators of places that our foundations have gone wrong. For instance I think Banach-Tarski is an indictment of measure theory, not a surprising fact about the universe; the long list of pathological counterexamples in topology is an argument for switching to a finistic foundation which routes around all of them; and the surprising implications of the axiom of choice are evidence that we should discard set theory as a mathematical foundation. That sort of thing. (Unsurprisingly, the list of disagreeable results is almost entirely statements involving infinity.) I don't think I can convincingly argue for these claims yet, but I do believe them.
+I tend to believe that mathematical results which seem surprising or paradoxical are better interpreted as just being bad results---and they are really indicators of places that our foundations have gone wrong. For instance I think Banach-Tarski is an indictment of measure theory, not a surprising fact about the universe; the long list of pathological counterexamples in topology is an argument for switching to a finitistic foundation which routes around all of them; and the surprising implications of the axiom of choice are evidence that we should discard set theory as a mathematical foundation. That sort of thing. (Unsurprisingly, the list of disagreeable results is almost entirely statements involving infinity.) I don't think I can convincingly argue for these claims yet, but I do believe them.
 
 A particularly salient example of the problem is found in the summation of divergent series. I have long held a vendetta against all those online math explainers who gave credence to nonsensical manipulations like the infamous $$1 + 2 + 3 + 4 + \ldots \? -\frac{1}{12}$$ sum, which I wrote about in one of my [first]({% post_url 2018-11-01-summations %}) articles. That post was inspired by a [Numberphile video](https://www.youtube.com/watch?v=w-I6XTVZXww) which had a very disappointing discourse around it at the time: people were far too willing claim that the sum equaling $$-1/12$$ was true in some sense, or even literally true, instead of what seems like to me like the obviously correct conclusion: that math has an unresolved hole in it, which any layperson can clearly see but which people trapped inside the 'framework' of modern mathematics somehow miss. Considerations of questions like this have led me personally to a version of [finitism](https://en.wikipedia.org/wiki/Finitism) (although not a version I have seen anyone else exactly ascribed to). But that is for another time.
 
@@ -16,7 +16,7 @@ Anyway this post is something of a followup to that earlier one. In the interven
 
 <!--more-->
 
-(Parts of this article were previously part of an [earlier post]({% post_url 2026-02-05-series %}) about Taylor series. This section was much more likely to be interesting to anyone else than the rest so I decided to split it out, and have added some more material in the process.)
+(Parts of this article were previously part of an [earlier post]({% post_url 2026-02-05-series %}) about Taylor series. This section was much more likely to be interesting to anyone else than the rest so I decided to split it out, and have added some more material in the process. Also, see my [next post]({% post_url 2026-12-30-negative-one-twelfth %}) for a briefer version of the -1/12 argument here.)
 
 ----
 
@@ -62,9 +62,9 @@ S_{\infty}(2) &= -\frac{1}{2}[1 + \frac{1}{2} + \frac{1}{4} + \ldots] = -1
 \end{aligned}
 $$
 
-There are also series around any $$x = k \neq 1$$, but we won't need tohs.e
+There are also series around any $$x = k \neq 1$$, but we won't need those.
 
-Outside the radii of convergence each of these series gives an infinite result which is not equal to $$f(x)$$. For instance $$S(x)$$ converges for $$\| S \| \leq 1$$, and outside of that it diverges to infinity:
+Outside the radii of convergence each of these series gives an infinite result which is not equal to $$f(x)$$. For instance $$S(x)$$ converges for $$\| S \| < 1$$, and outside of that it diverges to infinity:
 
 $$S(2) = 1 + 2 + 4 + 8 + \ldots$$
 
@@ -82,7 +82,7 @@ $$
 
 We are left with the puzzle of explaining how this is even possible.
 
-One might interpret this to mean that, although the result of $$S(2)$$ is not a number, it still contains the data $$-1$$ somehow---maybe in a form like $$-1 + O(\infty)$$? I have seen this type of explanation a lot. People freqeuntly link [Tao's article](https://terrytao.wordpress.com/2010/04/10/the-euler-maclaurin-formula-bernoulli-numbers-the-zeta-function-and-real-variable-analytic-continuation/) on the subject, which shows how you can "smooth out" these sums to remove the jumps at each discrete integer. Doing this typically reveals a constant term which has the finite value that the summation techniques get. The implication is that the sum $$S(2) = 1+2+4+8+\ldots$$ contains more data in than just its 'value' $$\infty$$; in particular it encodes its growth rate, which has a finite part equal to $$-1$$.
+One might interpret this to mean that, although the result of $$S(2)$$ is not a number, it still contains the data $$-1$$ somehow---maybe in a form like $$-1 + O(\infty)$$? I have seen this type of explanation a lot. People frequently link [Tao's article](https://terrytao.wordpress.com/2010/04/10/the-euler-maclaurin-formula-bernoulli-numbers-the-zeta-function-and-real-variable-analytic-continuation/) on the subject, which shows how you can "smooth out" these sums to remove the jumps at each discrete integer. Doing this typically reveals a constant term which has the finite value that the summation techniques get. The implication is that the sum $$S(2) = 1+2+4+8+\ldots$$ contains more data in than just its 'value' $$\infty$$; in particular it encodes its growth rate, which has a finite part equal to $$-1$$.
 
 I'm sure that is true, but I've come to think that it's making things too complicated. Also, it doesn't really explain what is going on. Do divergent sums have values, or not? If they're not numbers, then what are they, and what algebra do they obey? If this value $$(-1)$$ is in there, what *else* is in there? 
 
@@ -104,7 +104,7 @@ Evidently the real value of $$S_N(x)$$ is
 
 $$S_N(x) = \frac{1-x^{N+1}}{1-x} = \frac{1}{1-x} - \frac{x^{N+1}}{1-x} $$
 
-Normally we think of the value of $$N$$ as implicitly going to infinity, and then it's clear why this converges only for $$\| x \|<1$$, because that's the case where the error $$x^{N}$$ goes to $$0$$. This is why $$S(1/2) = 2$$ is correct, because $$(1/2)^N$$ becomes indistinguishable from $$0$$ for large enough $$N$$. And the reason that $$S_N(2) = -1$$ diverges is that
+Normally we think of the value of $$N$$ as implicitly going to infinity, and then it's clear why this converges only for $$\| x \|<1$$, because that's the case where the error $$x^{N}$$ goes to $$0$$. This is why $$S(1/2) = 2$$ is correct, because $$(1/2)^N$$ becomes indistinguishable from $$0$$ for large enough $$N$$. And the reason that $$S(2) = -1$$ diverges is that
 
 $$S_N(2) = \frac{1}{1-2} - \frac{2^{N+1}}{1-2} = 2^{N+1} - 1$$
 
@@ -147,11 +147,11 @@ g(x) &= \frac{1+x}{1+x+x^2} \\
 &= \frac{1-x^2}{1-x^3} \\
 &= (1-x^2)(1 + x^3 + x^6 + \ldots) \\
 &= 1 - x^2 + x^3 - x^5 + x^6 - x^8 + \ldots \\
-g(1) &= 1 - 1 + 1 - 1 - 1 + 1 + \ldots 
+g(1) &= 1 - 1 + 1 - 1 + 1 - 1 + \ldots 
 \end{aligned}
 $$
 
-The manipulation $$\frac{1+x}{1+x+x^2} = \frac{1-x^2}{1-x^3}$$ is true if you regard the value at $$x=1$$ as a limit, whereuon it has the value $$g(1) = 2/3$$ by l'Hôpital's rule. But there's no way to get $$\frac{2}{3}$$ from the series $$1-1+1-1\ldots$$ alone---clearly, because it is the same series as $$S(-1)$$, which we have to suppose equals $$f(-1) = 1/2$$ if we are buying the divergent sum techniques. So how are we to argue that $$g(1) = 2/3$$? The 'data' for that, if it is found in the series at all, must be encoded in the powers of $$x$$---the $$(+x^0 -x^2 +x^3 -x^5 +x^6 \ldots)$$ pattern. But there's no way to say that it is found in $$1-1+1-1\ldots$$ as well. What to do?
+The manipulation $$\frac{1+x}{1+x+x^2} = \frac{1-x^2}{1-x^3}$$ is true if you regard the value at $$x=1$$ as a limit, whereupon it has the value $$g(1) = 2/3$$ by l'Hôpital's rule. But there's no way to get $$\frac{2}{3}$$ from the series $$1-1+1-1\ldots$$ alone---clearly, because it is the same series as $$S(-1)$$, which we have to suppose equals $$f(-1) = 1/2$$ if we are buying the divergent sum techniques. So how are we to argue that $$g(1) = 2/3$$? The 'data' for that, if it is found in the series at all, must be encoded in the powers of $$x$$---the $$(+x^0 -x^2 +x^3 -x^5 +x^6 \ldots)$$ pattern. But there's no way to say that it is found in $$1-1+1-1\ldots$$ as well. What to do?
 
 The mystery gets resolved if we also look at the $$O(x^N)$$ term:
 
@@ -172,9 +172,9 @@ So that is how I think one can stay sane thinking about divergent sums. They wer
 
 This is an trick that turns out to work in a lot of settings, by the way: any time an infinite limit does something odd, just stop regarding it as infinite and do everything with a finite range instead, but keep the range as a free variable in the expression. Usually you will figure out what is going on pretty quickly.
 
-One might object that this approach is really just a way of skirting around the issue. Wasn't the actual mystery about the _limit_ as $$N \ra \infty$$? After all that is the thing that has $$S(1/2) = 2$$ and seems to also allo for $$S(1) = -1$$. The mystery of divergent sums is in how they seem to work _after_ taking limits, despite the limits being invalid---I hear you say.
+One might object that this approach is really just a way of skirting around the issue. Wasn't the actual mystery about the _limit_ as $$N \ra \infty$$? After all that is the thing that has $$S(1/2) = 2$$ and seems to also allow for $$S(1) = -1$$. "The mystery of divergent sums is how they seem to work _after_ taking limits, despite the limits being invalid!"---I hear you say.
 
-I don't buy it. I really think the limits don't actually matter. What makes $$1+1/2 +1/4+\ldots = 2$$ is that it is _indistinguishable_ from $$2$$ in a practical sense, not that they are literally equal. This is what is meant by the epsilon-delta definition of a limit anyway: for any accuracy (epsilon) you want, I can show a value that is close enough to $$1/2$$ (by delta) to get that close to $$2$$ (by epsilon). It was never needed that they be literally equal. It's that they are equal enough that you can't tell.
+Nah, I don't buy it. I really think the limits don't actually matter. What makes $$1 + 1/2 + 1/4 + \ldots = 2$$ is that it is _indistinguishable_ from $$2$$ in a practical sense, not that they are literally equal. This is what is meant by the epsilon-delta definition of a limit anyway (or in this case, epsilon-$$N$$ definition of a sum): for any accuracy (epsilon) you want, I can provide some number of terms $$n > N$$ so as to make the sum within $$\epsilon$$ of $$2$$. It was never that they needed to be literally equal. It's that they are equal enough that you can't tell.
 
 This is the 'finitist' perspective which I like to adopt anytime math does something weird, because it cuts through through all the mystery: you can't complain about limits at infinity doing mysterious things if you refuse to take any limits at all. Although math traditionally assumes limits and infinitism everywhere, physical applications necessarily do not care about the difference. In a physical theory, any epsilon-delta limit you're using doesn't actually have to hold for all choices of $$\e$$, but rather only for _the choices of $$\e$$ you actually have_---which are finite values, characterizing the 'resolution' with which you can measure the number. Therefore one does not need to really consider limits, except insofar as they summarize the approximation process succinctly. If they start giving funny answers, the right thing to do is to make your $$N$$-dependencies explicit again---hopefully you did not forget where they are---and keep going. Which is not the usual way that limits are conceptualized, at least in pure mathematics, but I think it's how they should be viewed.
 
@@ -259,7 +259,7 @@ $$
 \begin{aligned}
 \frac{1-x^2}{1-x^3} &= (1-x^2)(1 + x^3 + x^6 + \cdots + x^{3N} + \frac{(x^3)^{N+1}}{1-x^3}) \\
 &= 1 - x^2 + x^3 - x^5 + \cdots + x^{3N} - x^{3N+2} + x^{3N + 3} \frac{1-x^2}{1-x^3} \\
-&\stackrel{x=1}{\Ra} Q_{2N} + \frac{2}{3}
+&\stackrel{x=1}{\Ra} Q_{2N+2} + \frac{2}{3}
 \end{aligned}
 $$
 
@@ -283,7 +283,7 @@ R + R &= 1 - 2 + 3 - 4 + \ldots \\
 \end{aligned}
 $$
 
-We already know the value of $$Q$$ is wrong there, and probably so is the value of $$R$$, since the $$N$$ dependenceis are missing. How do we do it right? Well, the partial sums of $$R$$ are 
+We already know the value of $$Q$$ is wrong there, and probably so is the value of $$R$$, since the $$N$$ dependencies are missing. How do we do it right? Well, the partial sums of $$R$$ are 
 
 $$(1, -1, 2, -2, 3, -3, \ldots)$$
 
@@ -332,7 +332,7 @@ Which happens to be another way of writing $$R_N = \frac{1}{4} - (-1)^N \frac{2N
 # 4. -1/12
 
 
-Finally we have the [Ramunajan sum](https://en.wikipedia.org/wiki/1_+_2_+_3_+_4_+_%E2%8B%AF)
+Finally we have the [Ramanujan sum](https://en.wikipedia.org/wiki/1_+_2_+_3_+_4_+_%E2%8B%AF)
 
 $$T = 1 + 2 + 3 + 4 + \ldots$$
 
@@ -368,7 +368,7 @@ $$
 
 More concisely:
 
-$$R_n = T_N - 4 T_{\lfloor N/2 \rfloor}$$
+$$R_N = T_N - 4 T_{\lfloor N/2 \rfloor}$$
 
 Using $$R_N =  \frac{1}{4} - (-1)^N \frac{2N+1}{4}$$ we can rework this into a recurrence for $$T_N$$:
 
@@ -394,29 +394,29 @@ $$T - 4T = R$$
 
 This is simply not valid if you're tracking partial sums: $$T_N - 4T_N \? R_N$$ is false; the actual relationship is $$T_N - 4T_{\lfloor N/2 \rfloor} = R_N$$ But maybe that's sufficient? After all the constant term of $$R_N$$ is going to depend on the constant terms of $$T_N$$ _and_ $$T_{\lfloor N/2 \rfloor}$$, which depends on $$T_{\lfloor \lfloor N/2 \rfloor/2 \rfloor}$$, etc, all the way down to $$T_0 = 0$$. So we need to sum over the whole recurrence to see if this is true. It looks like this:
 
-$$T_N = \underbrace{R_N + 4 R_{\lfloor N/2 \rfloor} + 4^2 R_{\lfloor (\lfloor N/2 \rfloor)/2 \rfloor} + \ldots}_{\log_2 N + 1 \text{ terms}}$$
+$$T_N = \underbrace{R_N + 4 R_{\lfloor N/2 \rfloor} + 4^2 R_{\lfloor (\lfloor N/2 \rfloor)/2 \rfloor} + \ldots}_{\floor{\log_2 N}+1 \text{ terms}}$$
 
-There are $$\log_2 (N) + 1$$ terms, since that is the number of times you can repeat this $$ N \mapsto \lfloor \frac{N}{2} \rfloor$$ calculation (each one being equivalent to lopping off the lowest digit in binary; we would write $$N \gg 1$$ if we were in a programming context). 
+There are $$\floor{\log_2 (N)} + 1$$ terms because that is the number of times you can repeat this $$ N \mapsto \lfloor \frac{N}{2} \rfloor$$ calculation (each one being equivalent to lopping off the lowest digit in binary; we would write $$N \gg 1$$ if we were in a programming context). 
 
 So since $$T_N = R_N + 4T_{\lfloor N/2 \rfloor}$$ is defined by a recurrence, there is a _series_ of $$R_N$$s in the resulting sum, and therefore multiple copies of the $$\frac{1}{4}$$ constant term from each $$R_N$$. Here is an example calculation of $$T_5$$ to make it easy to see:
 
 $$
 \begin{aligned}
-T_5 &= \boxed{\frac{1}{4}} - (-1)^5 \frac{2(5)+1}{4} +  \boxed{4 [\frac{1}{4}} - (-1)^2 \frac{2(2)+1}{4} +  \boxed{4 [\frac{1}{4}} - (-1)^1 \frac{2(1)+1}{4}]] \\
-&= \frac{1}{4} + (\frac{2(5)+1}{4}) + 1 - 4 \frac{2(2)+1}{4} + 4 + 16 \frac{2(1)+1}{4} \\
-&= \frac{1}{4} + \frac{11}{4} + 1 - 5 + 4 + 12 \\
+T_5 &= \boxed{\frac{1}{4}} - (-1)^5 \frac{2(5)+1}{4} +  \boxed{4 [\frac{1}{4}} - (-1)^2 \frac{2(2)+1}{4}] +  \boxed{4^2 [\frac{1}{4}} - (-1)^1 \frac{2(1)+1}{4}]] \\
+&= \frac{1}{4} + (\frac{2(5)+1}{4}) + 1 + (-4 \frac{2(2)+1}{4}) + 4 + (16 \frac{2(1)+1}{4}) \\
+&= \frac{1}{4} + (\frac{11}{4}) + 1 + (-5) + 4 + (12) \\
 &= 15 \\
 &= 1 + 2 + 3 + 4 + 5 
 \end{aligned}
 $$
 
-The multiple copies of $$\frac{1}{4}$$ form a series that looks like this:
+If we ignore the oscillating terms, the multiple copies of $$\frac{1}{4}$$ form a series that looks like this:
 
 $$
 \begin{aligned}
 T_N &\sim \frac{1}{4} + 4 \frac{1}{4} + 4^2 \frac{1}{4} + \ldots \\
 &= 
-(\underbrace{1 + 4 + 4^2 + \ldots}_{\approx \, \log_2 N + 1 \text{ terms}}) (\frac{1}{4}) \\
+(\underbrace{1 + 4 + 4^2 + \ldots}_{\lfloor{\log_2 N} + 1 \text{ terms}}) (\frac{1}{4}) \\
 \end{aligned}
 $$
 
@@ -431,19 +431,21 @@ T &\? (1 + 4 + 4^2 + \ldots) (\frac{1}{4}) \\
 \end{aligned}
 $$
 
-Evidently _this_ is where the number is coming from. Inside the overall series for $$T_N$$ there are a series of $$(\log_2 N + 1)$$ of these $$4^k \frac{1}{4}$$ terms which on their own can be have a constant part of $$-\frac{1}{12}$$. They come from the fact that $$T_N$$ can be written as a sum of a bunch of $$R_N$$, each of which has a constant term. Evidently $$T_N$$, with $$N$$ terms, 'contains' another series inside of it with $$(\log_2 N + 1)$$ terms, which has constant part $$-\frac{1}{12}$$. 
+Evidently this is where the $$-1/12$$ is coming from: inside the overall series for $$T_N$$ there are a series of $$(\floor{\log_2 N} + 1)$$ of these $$4^k \frac{1}{4}$$ terms which on their own can have a constant part of $$-\frac{1}{12}$$. They come from the fact that $$T_N$$ can be written as a sum of a bunch of $$R_N$$, each of which has a constant term. Evidently $$T_N$$, with $$N$$ terms, 'contains' another series inside of it with $$(\floor{\log_2 N} + 1)$$ terms, which has constant part $$-\frac{1}{12}$$. 
 
-The exact value of the whole $$(1 + 4 + 4^2 + \ldots) (\frac{1}{4})$$ series when we use the exact sum instead of the divergent one is
+When $$N$$ is a power of two we can additionally get the exact value of the whole $$(1 + 4 + 4^2 + \ldots) (\frac{1}{4})$$ series by using the exact form of the sum instead of the divergent one, since the floor on the logarithm can then be ignored, in which case $$4^{\floor{\log_2 N}} = 4^{\log_2 N} = N^2$$:
 
 $$
 \begin{aligned}
 T_N &\? (1 + 4 + 4^2 + \ldots) (\frac{1}{4})  \\
-&= \frac{1}{4} S_{\log_2 N + 1}(4) \\
-&= (\frac{1}{4})  \frac{1 - 4^{\log_2 N + 1}}{1 - 4} \\
+&= \frac{1}{4} S_{\floor{\log_2 N}}(4) \\
+&= (\frac{1}{4})  \frac{1 - 4^{\floor{\log_2 N} + 1}}{1 - 4} \\
 &=  (\frac{1}{4}) \frac{4N^2-1}{3} \\
 &= -\frac{1}{12} + \frac{N^2}{3} \\
 \end{aligned}
 $$
+
+(For non-powers of two the form is still basically this except that the $$N^2$$ term's coefficient varies somewhat.)
 
 Therefore a complete expression for $$T_N$$ is that, plus all the $$\pm$$ terms that we dropped:
 
@@ -473,8 +475,7 @@ Okay, that's enough for now. Perhaps later I will come back and add some more wo
 
 What I have done with each series here demonstrate something that I have found to be a helpful technique for resolving a class of mathematical paradoxes, in particular anything that involves infinities and limits. The general approach: whenever there is a limit $$\lim_{N \ra a}$$ taken in the course of demonstrating some paradoxical outcome, instead of thinking of the value of $$N$$ canceling out, think of it as just going unstated in the rest of the problem. Basically think of it as still being there but you're just electing not to write it anymore. If later on you produce a result which seems paradoxical, go back and restore the $$N$$s throughout the computation and see if they resolve the surprise. Usually they do.
 
-
-I consider this to be a [finitist](https://en.wikipedia.org/wiki/Finitism) approach, and the arguments in this paper to me demonstrate the merit of this type of finitism. I keep finding that very many of the things which are otherwise vexing in higher mathematics simply disappear if you insist on finitism: you can't get surprising results from limits if you refuse to take limits at all! Finitism (or at least, my flavor of it, which I have not seen written down anywhere yet) is so often helpful for ensuring nothing bizarre happens that I have come to think that it will continue to work for anything else I study.
+I consider this to be a [finitist](https://en.wikipedia.org/wiki/Finitism) approach, and the arguments in this article to me demonstrate the merits of this type of finitism. I keep finding that very many of the things which are otherwise vexing in higher mathematics simply disappear if you insist on finitism: you can't get surprising results from limits if you refuse to take limits at all! Finitism (or at least, my flavor of it, which I have not seen written down anywhere yet) is so often helpful for ensuring nothing bizarre happens that I have come to think that it will continue to work for anything else I study.
 
 The downside to finitism and the rejection of limits is that much of the content of mainstream mathematics becomes basically unusable---not because it's wrong or anything, but because it's just about the wrong stuff. In particular topology and analysis are built entirely on the assumption that numbers can be compared with basically "infinite resolution", and therefore many of their theorems do not really survive when you reject this assumption. As a result learning these subjects is a slog. On the other hand finitism can maybe save you time when studying physics, because physics is inherently finitistic: you can never have truly infinite quantities (except for self-induced coordinate singularities, which can be handled). Therefore, sticking with finitistic math means that you will never have to worry about mathematical paradoxes sneaking into your physical models which you would then have to deal with. Probably this is beneficial.
 
